@@ -636,7 +636,7 @@ sub _convert($$$$$;$$) {
                     if ($inserted) {
                         next;
                     } else {
-                        ( $inserted, $status ) = Texinfo::element_attribute_integer( $element, 'not_in_source' );
+                        ( $inserted, $status ) = Texinfo::element_attribute_integer( $element, 'added_for_definition' );
                         if ($inserted) {
                             next;
                         }
@@ -764,7 +764,7 @@ sub _convert($$$$$;$$) {
                     Texinfo::reader_skip_children( $reader, $element );
                     next;
                 } else {
-                    ( $inserted, $status ) = Texinfo::element_attribute_integer( $element, 'not_in_source' );
+                    ( $inserted, $status ) = Texinfo::element_attribute_integer( $element, 'added_for_definition' );
                     if ($inserted) {
                         Texinfo::reader_skip_children( $reader, $element );
                         next;
@@ -896,7 +896,7 @@ sub _convert($$$$$;$$) {
                     $parent_cmdname = _translated_block_line_arg($element);
                     $wrap           = 0;
                     $trim_leading   = 1;
-                } elsif ( $element_type eq 'line_arg'
+                } elsif ( ( $element_type eq 'line_arg' or $element_type eq 'line_following_arg' )
                     and _translated_line_arg($element) )
                 {
                     $parent_cmdname = _translated_line_arg($element);
