@@ -1137,8 +1137,8 @@ msgstr ""
 "inställt på ett numeriskt värde kommer po4a att bryta po-filen efter denna "
 "kolumn och efter radbrytningar i innehållet. Om det är inställt på "
 "B<newlines> kommer po4a endast att dela upp msgid och msgstr efter "
-"radbrytningar i innehållet. Om det är inställt på B<no> kommer po4a inte att "
-"bryta po-filen alls.  Referenskommmentarerna bryts alltid av de gettext-"
+"radbrytningar i innehållet. Om det är inställt på B<no> kommer po4a inte att"
+" bryta po-filen alls.  Referenskommentarerna bryts alltid av de gettext-"
 "verktyg som vi använder internt."
 
 #. type: textblock
@@ -5224,8 +5224,8 @@ msgid ""
 "PO files, and inject them back after translation."
 msgstr ""
 "Detta är ett verktyg som utvecklats av KDE-teamet för att hantera DocBook "
-"XML. Såvitt jag vet var det det första programmet som extraherade strängar "
-"för översättning från dokumentation till PO-filer och infogade dem igen "
+"XML. Såvitt jag vet var detta det första programmet som extraherade strängar"
+" för översättning från dokumentation till PO-filer och infogade dem igen "
 "efter översättningen."
 
 #. type: textblock
@@ -13178,3 +13178,345 @@ msgid ""
 msgstr ""
 " Copyright © 2017 Brian Exelbierd.\n"
 " Copyright © 2022 Martin Quinson <mquinson#debian.org>."
+
+
+#. type: =item
+#: po4a:84
+msgid "B<--context-module> I<MODULE_NAME>"
+msgstr "B<--context-module> I<MODULE_NAME>"
+
+#. type: textblock
+#: po4a:85
+msgid ""
+"Specifies the Perl module name used for context generation (such as gettext "
+"msgctxt). This option can be set individually for each master document."
+msgstr ""
+"Anger namnet på Perl-modulen som används för att skapa kontext (exempelvis "
+"för gettext msgctxt). Alternativet kan anges separat för varje källdokument."
+
+#. type: textblock
+#: po4a:86
+msgid ""
+"The module name must be discoverable by the po4a Perl program (you may need "
+"to adjust the C<PERL5LIB> environment variable, for example) and must "
+"contain a subroutine named exactly C<get_msgctxt>. This subroutine takes a "
+"single hash reference as an argument and should return either C<undef> "
+"(indicating no context) or a context string value."
+msgstr ""
+"po4a:s Perl-program måste kunna hitta modulen (du kan exempelvis behöva "
+"justera miljövariabeln C<PERL5LIB>). Modulen måste innehålla en subrutin med"
+" exakt namnet C<get_msgctxt>. Subrutinen tar en enda hashreferens som "
+"argument och ska returnera antingen C<undef> (ingen kontext) eller en "
+"kontextsträng."
+
+#. type: textblock
+#: po4a:87
+msgid ""
+"The hash reference argument contains several fields: C<msgid>, C<reference>,"
+" C<type>, C<previous>, and C<others>. The C<msgid>, C<reference>, and "
+"C<type> fields contain string values for the message. The C<previous> field "
+"is a hash reference to the previous message. The C<others> field may be "
+"provided by individual format modules. To supply these additional fields, "
+"the format module implementation must override the C<translate> subroutine "
+"in the C<TransTractor> module and pass the C<context_arguments> option."
+msgstr ""
+"Hashreferensen som skickas som argument innehåller flera fält: C<msgid>, "
+"C<reference>, C<type>, C<previous> och C<others>. Fälten C<msgid>, "
+"C<reference> och C<type> innehåller strängar som hör till meddelandet. "
+"Fältet C<previous> är en hashreferens till föregående meddelande. Enskilda "
+"formatmoduler kan tillhandahålla fältet C<others>. För att tillhandahålla "
+"dessa ytterligare fält måste formatmodulen åsidosätta subrutinen "
+"C<translate> i modulen C<TransTractor> och skicka alternativet "
+"C<context_arguments>."
+
+#. type: textblock
+#: po4a:88
+msgid "For details, refer to its usage section below."
+msgstr "Se användningsavsnittet nedan för mer information."
+
+#. type: =head2
+#: po4a:172
+msgid "Context"
+msgstr "Kontext"
+
+#. type: textblock
+#: po4a:173
+msgid ""
+"po4a supports context features such as C<msgctxt> in the GNU gettext PO file"
+" format. See L<GNU gettext utilities - "
+"Contexts|https://www.gnu.org/software/gettext/manual/html_node/Contexts.html>"
+" for the motivation behind this feature. In short, it allows multiple "
+"messages with the same C<msgid> (master language message) to coexist in a "
+"single PO file. Here's a simple example. Consider this Markdown document, "
+"F<context.md>:"
+msgstr ""
+"po4a stöder kontextfunktioner som C<msgctxt> i GNU gettexts PO-format. Se "
+"L<GNU gettext utilities - "
+"Contexts|https://www.gnu.org/software/gettext/manual/html_node/Contexts.html>"
+" för bakgrunden till funktionen. Kort sagt kan flera meddelanden med samma "
+"C<msgid> (meddelandet på källspråket) finnas i en och samma PO-fil. Här är "
+"ett enkelt exempel. Betrakta Markdown-dokumentet F<context.md>:"
+
+#. type: verbatim
+#: po4a:174
+#, no-wrap
+msgid ""
+"  # Foo\n"
+"\n"
+"  Foo"
+msgstr ""
+"  # Foo\n"
+"\n"
+"  Foo"
+
+#. type: textblock
+#: po4a:175
+msgid ""
+"In this case, both the title and paragraph share the same C<msgid> \"Foo\". "
+"If we want to translate the title \"Foo\" as \"BAR\" and the paragraph "
+"\"Foo\" as \"Bar\", we encounter a problem: the PO file only supports one "
+"message for this msgid, forcing us to choose a single translation. This is "
+"where the context feature becomes useful. By tagging each message with a "
+"distinct context—for example, \"title\" or \"paragraph\"—we can treat them "
+"as separate messages, allowing each to have its own translation in the "
+"generated output."
+msgstr ""
+"I det här fallet har både rubriken och stycket samma C<msgid>, ”Foo”. Om vi "
+"vill översätta rubriken ”Foo” till ”BAR” och stycket till ”Bar” uppstår ett "
+"problem. PO-filen stöder bara ett meddelande för detta msgid, vilket tvingar"
+" oss att välja en enda översättning. Här blir kontextfunktionen användbar. "
+"Genom att ge varje meddelande en egen kontext, exempelvis ”title” eller "
+"”paragraph”, kan vi behandla dem som separata meddelanden och ge vart och "
+"ett en egen översättning i utdata."
+
+#. type: textblock
+#: po4a:176
+msgid ""
+"This may sound appealing, but it can be complicated to use due to its "
+"maximum flexibility. The C<context-module> option takes a Perl module name, "
+"which must contain a C<get_msgctxt> subroutine. A minimal example looks like"
+" this:"
+msgstr ""
+"Det kan verka lockande, men den stora flexibiliteten kan göra funktionen "
+"komplicerad att använda. Alternativet C<context-module> tar namnet på en "
+"Perl-modul som måste innehålla en subrutin med namnet C<get_msgctxt>. Ett "
+"minimalt exempel ser ut så här:"
+
+#. type: verbatim
+#: po4a:177
+#, no-wrap
+msgid ""
+"  package ContextExample;\n"
+"\n"
+"  use strict;\n"
+"  use warnings;\n"
+"\n"
+"  sub get_msgctxt {\n"
+"      my $args = shift;\n"
+"      $args->{msgid} eq 'Foo' or return;\n"
+"      if ( $args->{type} eq 'Title #' ) {\n"
+"          return 'title';\n"
+"      } else {\n"
+"          return 'paragraph';\n"
+"      }\n"
+"  }\n"
+"\n"
+"  1;"
+msgstr ""
+"  package ContextExample;\n"
+"\n"
+"  use strict;\n"
+"  use warnings;\n"
+"\n"
+"  sub get_msgctxt {\n"
+"      my $args = shift;\n"
+"      $args->{msgid} eq 'Foo' or return;\n"
+"      if ( $args->{type} eq 'Title #' ) {\n"
+"          return 'title';\n"
+"      } else {\n"
+"          return 'paragraph';\n"
+"      }\n"
+"  }\n"
+"\n"
+"  1;"
+
+#. type: textblock
+#: po4a:178
+msgid ""
+"Save this Perl module to C</path/to/lib/ContextExample.pm>. The "
+"configuration file C</path/to/po4a.conf> should contain the following:"
+msgstr ""
+"Spara Perl-modulen som C</path/to/lib/ContextExample.pm>. "
+"Konfigurationsfilen C</path/to/po4a.conf> ska innehålla följande:"
+
+#. type: verbatim
+#: po4a:179
+#, no-wrap
+msgid ""
+"  [po4a_paths] master.pot trans:translation.po\n"
+"  [type:Text] context.md trans:translation.md \\\n"
+"              opt:\"--option markdown \\\n"
+"                   --context-module=ContextExample\""
+msgstr ""
+"  [po4a_paths] master.pot trans:translation.po\n"
+"  [type:Text] context.md trans:translation.md \\\n"
+"              opt:\"--option markdown \\\n"
+"                   --context-module=ContextExample\""
+
+#. type: textblock
+#: po4a:180
+msgid ""
+"Then run C<PERL5LIB=/path/to/lib:$PERL5LIB po4a /path/to/po4a.conf>. Note "
+"that you must set the Perl library path environment variable so that po4a "
+"can locate the provided module."
+msgstr ""
+"Kör sedan C<PERL5LIB=/path/to/lib:$PERL5LIB po4a /path/to/po4a.conf>. Du "
+"måste ange Perls biblioteksökväg så att po4a kan hitta modulen du "
+"tillhandahåller."
+
+#. type: textblock
+#: po4a:181
+msgid "There are some important caveats when using this feature:"
+msgstr ""
+"Det finns några viktiga saker att tänka på när du använder den här "
+"funktionen:"
+
+#. type: =item
+#: po4a:182
+msgid "Choose context string values wisely"
+msgstr "Välj kontextsträngarnas värden med omsorg"
+
+#. type: textblock
+#: po4a:183
+msgid ""
+"Embedding the C<reference> value as-is is strongly discouraged because file "
+"paths tend to change, which would cause all messages with that context to "
+"change as well. Use concise, clear, and consistent context values that "
+"reflect your intention."
+msgstr ""
+"Undvik att använda värdet i C<reference> oförändrat. Filsökvägar ändras "
+"ofta, vilket även skulle ändra alla meddelanden med den kontexten. Använd "
+"korta, tydliga och konsekventa kontextvärden som återspeglar vad du vill "
+"uttrycka."
+
+#. type: =item
+#: po4a:184
+msgid "Unicode strings are normalized before being passed to your module"
+msgstr "Unicode-strängar normaliseras innan de skickas till din modul"
+
+#. type: textblock
+#: po4a:185
+msgid ""
+"You may need to investigate the exact Perl string literal using debug print "
+"statements in your context module. For example, if the C<msgid> contains "
+"C<’> (a right single quotation mark), the value passed to the C<get_msgctxt>"
+" subroutine will contain C<\\x{2019}> instead. In this case, you would write"
+" a conditional such as C<$args->{msgid} eq \"\\x{2019}scuse me?\".>"
+msgstr ""
+"Du kan behöva undersöka den exakta Perl-strängliteralen med "
+"felsökningsutskrifter i kontextmodulen. Om C<msgid> till exempel innehåller "
+"C<’> (ett högerriktat enkelt citattecken), innehåller värdet som skickas "
+"till subrutinen C<get_msgctxt> i stället C<\\x{2019}>. Då kan du skriva ett "
+"villkor som C<$args->{msgid} eq \"\\x{2019}scuse me?\".>"
+
+#. type: =item
+#: doc/po4a.7.pod:163
+msgid ""
+"L<YunoHost|https://yunohost.org/> (markdown): a system that installs itself "
+"on a server and allows you to install and maintain - with very little "
+"technical knowledge - digital services (apps) that you control."
+msgstr ""
+"L<YunoHost|https://yunohost.org/> (markdown): ett system som installerar sig"
+" självt på en server och låter dig installera och underhålla digitala "
+"tjänster (appar) som du själv styr, med mycket små tekniska förkunskaper."
+
+#. type: =item
+#: lib/Locale/Po4a/Po.pm:45
+msgid "B<msgctxt>"
+msgstr "B<msgctxt>"
+
+#. type: textblock
+#: lib/Locale/Po4a/Po.pm:46
+msgid ""
+"the context string value to be used as the L<msgctxt "
+"field|https://www.gnu.org/software/gettext/manual/html_node/Contexts.html> "
+"in gettext PO files.  It is empty by default, meaning no context is assigned"
+" to the message.  When a context is provided, it first searches for messages"
+" matching that context; if none are found, it falls back to searching for "
+"messages with an empty context.  This fallback behavior ensures backward "
+"compatibility."
+msgstr ""
+"kontextsträngens värde som används som L<msgctxt "
+"field|https://www.gnu.org/software/gettext/manual/html_node/Contexts.html> i"
+" gettexts PO-filer. Som standard är värdet tomt, vilket innebär att "
+"meddelandet saknar kontext. När en kontext anges söker po4a först efter "
+"meddelanden som matchar den. Om inga hittas söker det efter meddelanden med "
+"tom kontext. Detta reservbeteende säkerställer bakåtkompatibilitet."
+
+#. type: =item
+#: lib/Locale/Po4a/Po.pm:92
+msgid "each_message"
+msgstr "each_message"
+
+#. type: textblock
+#: lib/Locale/Po4a/Po.pm:93
+msgid ""
+"This method iterates over each message in the PO file and processes it.  It "
+"takes a subroutine reference and executes it with two arguments: 1) the "
+"C<msgid> and 2) a hash reference containing the message content, which "
+"includes fields such as C<msgstr>."
+msgstr ""
+"Metoden går igenom och behandlar varje meddelande i PO-filen. Den tar en "
+"referens till en subrutin och anropar den med två argument: 1) C<msgid> och "
+"2) en hashreferens som innehåller meddelandet, inklusive fält som C<msgstr>."
+
+#. type: =item
+#: lib/Locale/Po4a/Po.pm:94
+msgid "replant"
+msgstr "replant"
+
+#. type: textblock
+#: lib/Locale/Po4a/Po.pm:95
+msgid ""
+"This method takes two parameters: the current C<msgid> and the new C<msgid>."
+"  It removes the entry with the current C<msgid> from the PO instance and "
+"reinserts it under the new C<msgid> value."
+msgstr ""
+"Metoden tar två parametrar: aktuellt C<msgid> och nytt C<msgid>. Den tar "
+"bort posten med aktuellt C<msgid> från PO-instansen och lägger in den igen "
+"med det nya C<msgid>-värdet."
+
+#. type: =item
+#: lib/Locale/Po4a/Po.pm:96
+msgid "message_by_document_position"
+msgstr "message_by_document_position"
+
+#. type: textblock
+#: lib/Locale/Po4a/Po.pm:97
+msgid ""
+"This method takes a document position and returns the matching message as a "
+"list containing three elements: the C<msgid>, the C<msgctxt>, and the "
+"message content (which includes fields such as C<msgstr>)."
+msgstr ""
+"Metoden tar en dokumentposition och returnerar det matchande meddelandet som"
+" en lista med tre element: C<msgid>, C<msgctxt> och meddelandets innehåll "
+"(med fält som C<msgstr>)."
+
+#. type: =item
+#: lib/Locale/Po4a/Po.pm:98
+msgid "message_by_msgid"
+msgstr "message_by_msgid"
+
+#. type: textblock
+#: lib/Locale/Po4a/Po.pm:99
+msgid ""
+"This method takes a C<msgid> and an optional C<msgctxt>, and returns the "
+"first matching message content, which includes fields such as C<msgstr>.  If"
+" no C<msgctxt> is provided, an empty string value is used.  If no message "
+"entry is found with the given context, the method falls back to searching "
+"for a message without context."
+msgstr ""
+"Metoden tar ett C<msgid> och ett valfritt C<msgctxt> och returnerar "
+"innehållet i det första matchande meddelandet, inklusive fält som C<msgstr>."
+" Om inget C<msgctxt> anges används en tom sträng. Om inget meddelande hittas"
+" med den angivna kontexten söker metoden efter ett meddelande utan kontext."
