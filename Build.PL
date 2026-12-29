@@ -43,6 +43,7 @@ my $build = Po4aBuilder->new(
         'CommonMark' => 0,           # Only used for the CommonMark module.
 
         'Syntax::Keyword::Try' => 0, # Only used for Text and CommonMark modules.
+        'Texinfo'         => 0,      # Used by the TexinfoParser module
     },
     test_requires => {
         'SGMLS'             => 0,    # Needed for the Sgml module.
