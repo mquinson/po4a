@@ -238,6 +238,7 @@ sub _text($$$;$) {
 
     $from = 0 if ( !defined($from) );
 
+    # TODO does not exist after 7.3
     if ( $element_type eq 'bracketed_linemacro_arg' ) {
 
         # recreate the text the source marks are relative too
@@ -529,7 +530,14 @@ sub _translated_block_line_arg($) {
                     return undef;
                 } else {
                     my $type = Texinfo::element_type($content);
-                    if ( !defined($type) or $type ne 'spaces_before_argument' ) {
+
+                    # spaces_before_argument not in > 7.3
+                    if (
+                        !defined($type)
+                        or (    $type ne 'spaces_before_argument'
+                            and $type ne 'ignorable_leading_space' )
+                      )
+                    {
                         last;
                     }
                 }
@@ -578,7 +586,8 @@ sub _convert($$$$$;$$);
 # NOTE interfaces of Locale::Po4a::TransTractor used:
 # $self->translate($string, $ref, $type)
 # type is something like line, paragraph, @node, can also hold argument number.
-# In practice use @-command name, or element type and parent @-command name.
+# Use @-command name, string derived from type name or parent @-command
+# name and argument index.
 # $ref should be $file:$line_nr
 # $self->pushline($text);
 
@@ -631,7 +640,12 @@ sub _convert($$$$$;$$) {
               _handle_source_marks( $self, $result, $element, $document, $element_type, $inputs, $translation_info,
                 $current_smark );
             if ( !defined($current_smark) ) {
-                if ( $element_type eq 'spaces' or $element_type eq 'spaces_before_argument' ) {
+
+                # spaces_before_argument not in > 7.3
+                if (   $element_type eq 'spaces'
+                    or $element_type eq 'spaces_before_argument'
+                    or $element_type eq 'ignorable_leading_space' )
+                {
                     my ( $inserted, $status ) = Texinfo::element_attribute_integer( $element, 'inserted' );
                     if ($inserted) {
                         next;
@@ -751,6 +765,9 @@ sub _convert($$$$$;$$) {
                                 $inputs->[-1]->[1] += 1 if ( $verb_delimiter eq "\n" );
                             }
                         }
+                        # TODO bug in interface version 0, -1 does not work, but it should be
+                        # better to use -1
+                        # if ( Texinfo::element_type( Texinfo::element_get_child( $element, -1 ) ) ne 'following_arg' ) {
                         if ( Texinfo::element_type( Texinfo::element_get_child( $element, 0 ) ) ne 'following_arg' ) {
                             $$result .= '}';
                         }
@@ -779,32 +796,41 @@ sub _convert($$$$$;$$) {
                         $$result .= '{';
                     }
                 }
+
+                # TODO no block_line_arg anymore after 7.3
                 if (   $element_type eq 'brace_arg'
                     or $element_type eq 'elided_brace_command_arg'
                     or $element_type eq 'brace_command_context'
                     or $element_type eq 'brace_container'
                     or $element_type eq 'line_arg'
+                    or $element_type eq 'line_following_arg'
+                    or $element_type eq 'following_arg'
                     or $element_type eq 'block_line_arg' )
                 {
                     $args_stack->[-1]++;
                     if ( !defined($current_smark) ) {
-                        if ( $args_stack->[-1] > 1 ) {
-                            $$result .= ',';
-                        } elsif ( $element_type ne 'line_arg'
-                            and $element_type ne 'block_line_arg' )
+                        if (    $element_type ne 'line_following_arg'
+                            and $element_type ne 'following_arg' )
                         {
-                            $$result .= '{';
-                            if ( $element_type eq 'brace_container' ) {
+                            if ( $args_stack->[-1] > 1 ) {
+                                $$result .= ',';
+                            } elsif ( $element_type ne 'line_arg'
+                                and $element_type ne 'block_line_arg' )
+                            {
+                                $$result .= '{';
+                                if ( $element_type eq 'brace_container' ) {
 
-                                # can be removed for Texinfo > 7.3
-                                my $parent_element = _arg_parent_element($element);
-                                if ( defined($parent_element) and Texinfo::element_cmdname($parent_element) eq 'verb' )
-                                {
-                                    my $verb_delimiter =
-                                      _decode( Texinfo::element_attribute_string( $element, 'delimiter' ) );
-                                    if ( defined($verb_delimiter) ) {
-                                        $$result .= $verb_delimiter;
-                                        $inputs->[-1]->[1] += 1 if ( $verb_delimiter eq "\n" );
+                                    # can be removed for Texinfo > 7.3
+                                    my $parent_element = _arg_parent_element($element);
+                                    if ( defined($parent_element)
+                                        and Texinfo::element_cmdname($parent_element) eq 'verb' )
+                                    {
+                                        my $verb_delimiter =
+                                          _decode( Texinfo::element_attribute_string( $element, 'delimiter' ) );
+                                        if ( defined($verb_delimiter) ) {
+                                            $$result .= $verb_delimiter;
+                                            $inputs->[-1]->[1] += 1 if ( $verb_delimiter eq "\n" );
+                                        }
                                     }
                                 }
                             }
@@ -881,16 +907,26 @@ sub _convert($$$$$;$$) {
                 my $wrap;
                 my $trim_leading;
                 my $parent_cmdname;
+                my $translation_type;
+
                 if ( $element_type eq 'paragraph' ) {
 
                     # Never wrap to keep the structure in paragraph as
                     # end of line delimitate comments and index entries, and also
                     # index entries should remain at line beginning.
                     #$wrap = 1;
-                    $wrap = 0;
+                    $wrap             = 0;
+                    $translation_type = $element_type;
                 } elsif ( $element_type eq 'preformatted' or $element_type eq 'menu_entry' ) {
                     $wrap = 0;
-                } elsif ( $element_type eq 'block_line_arg'
+                    if ( $element_type eq 'menu_entry' ) {
+                        $translation_type = 'menu entry';
+                    } else {
+                        $translation_type = $element_type;
+                    }
+
+                    # TODO no block_line_arg anymore after 7.3
+                } elsif ( ( $element_type eq 'block_line_arg' or $element_type eq 'line_arg' )
                     and _translated_block_line_arg($element) )
                 {
                     $parent_cmdname = _translated_block_line_arg($element);
@@ -920,10 +956,10 @@ sub _convert($$$$$;$$) {
                     $wrap = 0;
                 }
                 if ( defined($wrap) ) {
-                    my $translation_type = $element_type;
-
-                    if ( defined($parent_cmdname) ) {
-                        $translation_type .= " $args_stack->[-1] in \@$parent_cmdname";
+                    if ( !defined($translation_type) ) {
+                        if ( defined($parent_cmdname) ) {
+                            $translation_type = "argument $args_stack->[-1] in \@$parent_cmdname";
+                        }
                     }
 
                     ( $translation_info, $result ) =
@@ -949,9 +985,10 @@ sub _convert($$$$$;$$) {
                 }
             }
 
+            # TODO no block_line_arg in > 7.3
             if ( $element_type eq 'line_arg' or $element_type eq 'block_line_arg' ) {
 
-                # can be removed for Texinfo > 7.3
+                # TODO can be removed for Texinfo > 7.3
                 if ( $Texinfo::interface_version < 1 ) {
                     my $comment_e = Texinfo::element_attribute_element( $element, 'comment_at_end' );
                     if ($comment_e) {
