@@ -3,13 +3,15 @@
 # This file is distributed under the same license as the po4a package.
 # Daniel Nylander <daniel@danielnylander.se>, 2025.
 # Anders Jonsson <anders.jonsson@norsjovallen.se>, 2025.
+# Daniel Nylander <yeagersthlm2@users.noreply.hosted.weblate.org>, 2026, 2027.
 msgid ""
 msgstr ""
 "Project-Id-Version: po4a 0.74\n"
 "Report-Msgid-Bugs-To: devel@lists.po4a.org\n"
 "POT-Creation-Date: 2025-08-21 01:02+0200\n"
-"PO-Revision-Date: 2025-12-21 22:00+0000\n"
-"Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
+"PO-Revision-Date: 2027-01-02 12:11+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/po4a/po4a-doc/"
 "sv/>\n"
 "Language: sv\n"
@@ -17,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.1\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #. type: Attribute 'xml:lang' of: <refentry>
 #: share/doc/po4a-display-man.xml:1 share/doc/po4a-display-pod.xml:1
@@ -71,9 +73,9 @@ msgid ""
 "choice='plain'><replaceable>PO4A_OPT</replaceable></arg></arg>"
 msgstr ""
 "<command>po4a-display-man</command> <arg choice='plain'><option>-p</option> "
-"</arg> <arg choice='plain'><replaceable>PO-FIL</replaceable></arg> <arg "
+"</arg> <arg choice='plain'><replaceable>PO_FILE</replaceable></arg> <arg "
 "choice='opt'><arg choice='plain'><option>-m</option> </arg><arg "
-"choice='plain'><replaceable>HUVUDFIL</replaceable></arg></arg> <arg "
+"choice='plain'><replaceable>MASTER_FILE</replaceable></arg></arg> <arg "
 "choice='opt'><arg choice='plain'><option>-o</option> </arg><arg "
 "choice='plain'><replaceable>PO4A_OPT</replaceable></arg></arg>"
 
@@ -872,7 +874,7 @@ msgid ""
 "because the modification time of these included files are not taken into "
 "account."
 msgstr ""
-"Om ett huvuddokument innehåller filer bör du använda flaggan B-<--force>, "
+"Om ett huvuddokument innehåller filer bör du använda flaggan B<--force>, "
 "eftersom ändringstidpunkten för dessa inkluderade filer inte beaktas."
 
 #. type: textblock
@@ -908,8 +910,8 @@ msgid ""
 "stamp files are always used if they exist, and they are removed with "
 "B<--rm-translations> or when the file is finally translated."
 msgstr ""
-"Obs! Detta aktiverar endast skapandet av F-<.po4a-stamp> -filerna. Stämpel-"
-"filerna används alltid om de finns, och de tas bort med B-<--rm-"
+"Obs! Detta aktiverar endast skapandet av F<.po4a-stamp>-filerna. "
+"Stämpelfilerna används alltid om de finns, och de tas bort med B<--rm-"
 "translations> eller när filen slutligen översätts."
 
 #. type: =item
@@ -974,7 +976,7 @@ msgstr "B<--rm-translations>"
 #. type: textblock
 #: po4a:68
 msgid "Remove the translated files (implies B<--no-translations>)."
-msgstr "Ta bort de översatta filerna (innebär B-<--no-translations>)."
+msgstr "Ta bort de översatta filerna (innebär B<--no-translations>)."
 
 #. type: =item
 #: po4a:69
@@ -1022,9 +1024,9 @@ msgid ""
 "Every occurrence of I<$(var)> will be replaced by I<value>.  This option can "
 "be used multiple times."
 msgstr ""
-"Definiera en variabel som kommer att expanderas i konfigurationsfilen B-"
-"<po4a>.  Varje förekomst av I<$(var)> kommer att ersättas med I<value>.  "
-"Denna option kan användas flera gånger."
+"Definiera en variabel som kommer att expanderas i konfigurationsfilen B<po4a>"
+".  Varje förekomst av I<$(var)> kommer att ersättas med I<value>.  Denna "
+"option kan användas flera gånger."
 
 #. type: =item
 #: po4a:77
@@ -1138,7 +1140,7 @@ msgstr ""
 "kolumn och efter radbrytningar i innehållet. Om det är inställt på "
 "B<newlines> kommer po4a endast att dela upp msgid och msgstr efter "
 "radbrytningar i innehållet. Om det är inställt på B<no> kommer po4a inte att "
-"bryta po-filen alls.  Referenskommmentarerna bryts alltid av de gettext-"
+"bryta po-filen alls.  Referenskommentarerna bryts alltid av de gettext-"
 "verktyg som vi använder internt."
 
 #. type: textblock
@@ -1542,8 +1544,8 @@ msgstr ""
 "I delat läge skapar B<po4a> ett tillfälligt kompendium under PO-"
 "uppdateringen för att dela översättningarna mellan alla PO-filer. Om två PO-"
 "filer har olika översättningar för samma sträng markerar B<po4a> denna "
-"sträng som oklar och skickar båda översättningarna i alla PO-filer som "
-"innehåller denna sträng. När översättaren har klargjort översättningen "
+"sträng som fuzzy och skickar båda översättningarna i alla PO-filer som "
+"innehåller denna sträng. När översättaren har tagit bort fuzzy-markeringen "
 "används den automatiskt i alla PO-filer."
 
 #. type: =head2
@@ -1838,8 +1840,8 @@ msgid ""
 "Finally, parameters provided on the B<po4a> command line override any "
 "settings from the configuration file."
 msgstr ""
-"Slutligen åsidosätter parametrar som anges på kommandoraden för B-<po4a> en "
-"alla inställningar från konfigurationsfilen."
+"Slutligen åsidosätter parametrar som anges på kommandoraden för B<po4a> alla "
+"inställningar från konfigurationsfilen."
 
 #. type: =head3
 #: po4a:164
@@ -2225,8 +2227,8 @@ msgid ""
 "Format of the documentation you want to handle. Use the B<--help-format> "
 "option to see the list of available formats."
 msgstr ""
-"Format på den dokumentation du vill hantera. Använd flaggan B-<--help-"
-"format> för att se listan över tillgängliga format."
+"Format på den dokumentation du vill hantera. Använd flaggan B<--help-format> "
+"för att se listan över tillgängliga format."
 
 #. type: =item
 #: po4a-gettextize:14 po4a-translate:16 po4a-updatepo:14
@@ -2588,9 +2590,9 @@ msgstr ""
 "Andra problem kan uppstå på grund av duplicerade strängar i antingen "
 "originalet eller översättningen. Duplicerade strängar slås samman i PO-"
 "filer, med två referenser.  Detta utgör ett problem för "
-"gettextiseringsalgoritmen, som är en enkel en-till-en-koppling mellan B-"
-"<msgid>erna i både masterfilen och de lokaliserade filerna. Man tror dock "
-"att de senaste versionerna av po4a hanterar duplicerade strängar på ett "
+"gettextiseringsalgoritmen, som är en enkel en-till-en-koppling mellan "
+"B<msgid>-posterna i både masterfilen och de lokaliserade filerna. Man tror "
+"dock att de senaste versionerna av po4a hanterar duplicerade strängar på ett "
 "korrekt sätt, så du bör rapportera eventuella kvarstående problem som du "
 "stöter på."
 
@@ -2631,8 +2633,8 @@ msgid ""
 "but I prefer when someone else can review those languages."
 msgstr ""
 "Lyckligtvis kräver detta steg inte att man behärskar målspråken, eftersom "
-"man bara vill känna igen liknande element i varje B-<msgid> och dess "
-"motsvarande B-<msgstr>. Eftersom jag själv talar franska, engelska och lite "
+"man bara vill känna igen liknande element i varje B<msgid> och dess "
+"motsvarande B<msgstr>. Eftersom jag själv talar franska, engelska och lite "
 "tyska kan jag göra detta för alla europeiska språk, även om jag inte kan ett "
 "ord av de flesta av dessa språk. Ibland lyckas jag upptäcka matchande "
 "problem i icke-latinska språk genom att titta på stränglängd, frasstrukturer "
@@ -2655,7 +2657,7 @@ msgstr ""
 #. type: =head2
 #: po4a-gettextize:69
 msgid "Running B<po4a> for the first time"
-msgstr "Kör B-<po4a> en för första gången"
+msgstr "Kör B<po4a> för första gången"
 
 #. type: textblock
 #: po4a-gettextize:70
@@ -2683,15 +2685,15 @@ msgid ""
 "documentation's French translation (5.5 MB PO file) took about 48 hours "
 "(yes, two days) while the subsequent ones only take seconds."
 msgstr ""
-"När B-<po4a> körs för första gången kommer den aktuella versionen av "
+"När B<po4a> körs för första gången kommer den aktuella versionen av "
 "huvuddokumenten att användas för att uppdatera PO-filerna som innehåller de "
 "gamla översättningarna som du räddat genom gettextisering. Detta kan ta "
-"ganska lång tid, eftersom många av B-<msgid>erna från gettextiseringen inte "
-"exakt matchar elementen i POT-filen som skapats från de senaste "
+"ganska lång tid, eftersom många av B<msgid>-posterna från gettextiseringen "
+"inte exakt matchar elementen i POT-filen som skapats från de senaste "
 "huvudfilerna. Detta tvingar gettext att söka efter den närmaste med hjälp av "
-"en kostsam strängnärhetsalgoritm.  Till exempel tog den första körningen av "
-"den franska översättningen av Perl-dokumentationen (5,5 MB PO-fil) cirka 48 "
-"timmar (ja, två dagar), medan de efterföljande bara tog några sekunder."
+"en kostsam algoritm för stränglikhet.  Till exempel tog den första körningen "
+"av den franska översättningen av Perl-dokumentationen (5,5 MB PO-fil) cirka "
+"48 timmar (ja, två dagar), medan de efterföljande bara tog några sekunder."
 
 #. type: =head2
 #: po4a-gettextize:72
@@ -2709,7 +2711,7 @@ msgid ""
 "the fuzzy markers."
 msgstr ""
 "Efter denna första körning är PO-filerna redo att granskas av översättarna. "
-"Alla poster har markerats som fuzzy i PO-filen av B-<po4a-gettextization>, "
+"Alla poster har markerats som fuzzy i PO-filen av B<po4a-gettextization>, "
 "vilket innebär att de måste granskas noggrant innan de används. Översättarna "
 "bör kontrollera varje post för att verifiera att den återställda "
 "översättningen faktiskt stämmer överens med den aktuella originaltexten, "
@@ -2724,7 +2726,7 @@ msgid ""
 "coordinate between translators and maintainers, but that's beyond B<po4a>' "
 "scope."
 msgstr ""
-"När tillräckligt många oklara markeringar har tagits bort börjar B<po4a> "
+"När tillräckligt många fuzzy-markeringar har tagits bort börjar B<po4a> "
 "generera översättningsfilerna på disken, och du är redo att flytta ditt "
 "översättningsflöde till produktion. Vissa projekt tycker att det är "
 "användbart att använda weblate för att samordna mellan översättare och "
@@ -2965,7 +2967,7 @@ msgid ""
 msgstr ""
 "För att lägga till extra innehåll till det genererade dokumentet utöver det "
 "du översatt (som översättarens namn eller ett avsnitt om översättningen) bör "
-"du använda flaggan B-<--addendum>."
+"du använda flaggan B<--addendum>."
 
 #. type: textblock
 #: po4a-translate:44
@@ -3162,9 +3164,9 @@ msgid ""
 "translated PO files to avoid so extra work to the translators."
 msgstr ""
 "När du rättar ett trivialt fel som säkert inte påverkar översättningarna "
-"(t.ex. ett stavfel) i en POT-fil, bör du ta bort oklarheten i motsvarande "
-"msgstr i de översatta PO-filerna för att undvika extra arbete för "
-"översättarna."
+"(t.ex. ett stavfel) i en POT-fil, bör du ta bort fuzzy-markeringen från "
+"motsvarande msgstr i de översatta PO-filerna för att undvika extra arbete "
+"för översättarna."
 
 #. type: textblock
 #: msguntypot:7
@@ -3182,7 +3184,7 @@ msgstr ""
 #. type: =head1
 #: msguntypot:8
 msgid "HOW TO USE IT"
-msgstr "HUR MAN ANVÄNDER DEN"
+msgstr "HUR MAN ANVÄNDER DET"
 
 #. type: textblock
 #: msguntypot:9
@@ -3228,7 +3230,7 @@ msgstr "- Gör en kopia av din POT-fil."
 #: msguntypot:14
 #, no-wrap
 msgid "  cp myfile.pot myfile.pot.orig"
-msgstr "  cp minfil.pot minfil.pot.orig"
+msgstr "  cp myfile.pot myfile.pot.orig"
 
 #. type: =item
 #: msguntypot:15
@@ -3263,14 +3265,16 @@ msgid ""
 "unfortunate change is the only one between the PO files of your main "
 "directory and the one from the fridge. Here is how to solve this."
 msgstr ""
-"Vid denna punkt har rättningen av stavfelet gjort alla översättningar "
-"otydliga, och denna olyckliga förändring är den enda mellan PO-filerna i din "
-"huvudkatalog och den från kylskåpet. Så här löser du detta."
+"När du rättade stavfelet markerades alla översättningar som osäkra (fuzzy). "
+"Den här olyckliga ändringen är den enda skillnaden mellan PO-filerna i "
+"huvudkatalogen och filerna i po_fridge. Så här löser du detta."
 
 #. type: =item
 #: msguntypot:22
 msgid "- Discard fuzzy translation, restore the ones from the fridge."
-msgstr "- Kasta bort otydliga översättningar, återställ de från kylskåpet."
+msgstr ""
+"- Kasta bort de fuzzy-markerade översättningarna och återställ dem från "
+"po_fridge."
 
 #. type: verbatim
 #: msguntypot:23
@@ -3285,13 +3289,13 @@ msgid ""
 "fuzzy into account."
 msgstr ""
 "- Slå ihop PO-filerna manuellt med den nya POT-filen, men ta hänsyn till "
-"onödiga fuzzy-termer."
+"onödiga fuzzy-markeringar."
 
 #. type: verbatim
 #: msguntypot:25
 #, no-wrap
 msgid "  msguntypot -o myfile.pot.orig -n myfile.pot *.po"
-msgstr "  msguntypot -o minfil.pot.orig -n minfil.pot *.po"
+msgstr "  msguntypot -o myfile.pot.orig -n myfile.pot *.po"
 
 #. type: =item
 #: msguntypot:26
@@ -3302,7 +3306,7 @@ msgstr "- Städning."
 #: msguntypot:27
 #, no-wrap
 msgid "  rm -rf myfile.pot.orig po_fridge"
-msgstr "  rm -rf minfil.pot.orig po_fridge"
+msgstr "  rm -rf myfile.pot.orig po_fridge"
 
 #. type: textblock
 #: msguntypot:28
@@ -3311,8 +3315,8 @@ msgid ""
 "files, and the PO files were not fuzzyied in the process. Your translators "
 "love you already."
 msgstr ""
-"Du är klar. Felstavningen har raderats från msgstr i både dina POT- och PO-"
-"filer, och PO-filerna har inte blivit otydliga under processen. Dina "
+"Du är klar. Stavfelet har tagits bort från msgstr i både dina POT- och PO-"
+"filer, och PO-filerna har inte markerats som fuzzy under processen. Dina "
 "översättare älskar dig redan."
 
 #. type: textblock
@@ -3323,8 +3327,8 @@ msgid ""
 "fine po4a modules. For more information about po4a, please see:"
 msgstr ""
 "Trots sitt namn ingår detta verktyg inte i gettext-verktygssviten. Det ingår "
-"istället i po4a. Mer exakt är det ett slumpmässigt Perl-skript som använder "
-"de fina po4a-modulerna. För mer information om po4a, se:"
+"istället i po4a. Mer exakt är det ett Perl-skript som använder de fina po4a-"
+"modulerna. För mer information om po4a, se:"
 
 #. type: textblock
 #: msguntypot:31
@@ -3522,13 +3526,13 @@ msgid ""
 "Please also see the B<FAQ> below in this document for a more complete list "
 "of the advantages and disadvantages of this approach."
 msgstr ""
-"Se även B-<FAQ> en nedan i detta dokument för en mer fullständig lista över "
+"Se även B<FAQ> nedan i detta dokument för en mer fullständig lista över "
 "fördelar och nackdelar med denna metod."
 
 #. type: =head2
 #: doc/po4a.7.pod:16
 msgid "Supported formats"
-msgstr "Formater som stöds"
+msgstr "Format som stöds"
 
 #. type: textblock
 #: doc/po4a.7.pod:17
@@ -3627,9 +3631,9 @@ msgstr ""
 "Även om detta format numera har ersatts av XML, används det fortfarande för "
 "dokument som är längre än några skärmbilder. Det kan till och med användas "
 "för hela böcker.  Dokument av denna längd kan vara mycket svåra att "
-"uppdatera. B-<diff> en visar sig ofta vara värdelös när den ursprungliga "
-"texten har indragits på nytt efter uppdateringen.  Lyckligtvis kan po4a "
-"hjälpa dig efter den processen."
+"uppdatera. B<diff> visar sig ofta vara värdelös när den ursprungliga texten "
+"har indragits på nytt efter uppdateringen.  Lyckligtvis kan po4a hjälpa dig "
+"efter den processen."
 
 #. type: textblock
 #: doc/po4a.7.pod:29
@@ -4063,10 +4067,10 @@ msgid ""
 "C<{update of master.doc}> represent a manual modification of the project's "
 "files."
 msgstr ""
-"Övergångar med hakparenteser, såsom C<[po4a uppdaterar po]>, representerar "
-"körningen av ett po4a-verktyg, medan övergångar med klamrar, såsom C<{"
-"uppdatering av master.doc}> representerar en manuell modifiering av "
-"projektets filer."
+"Övergångar med hakparenteser, såsom C<[po4a updates po]>, representerar "
+"körningen av ett po4a-verktyg, medan övergångar med klammerparenteser, såsom "
+"C<{update of master.doc}> representerar en manuell modifiering av projektets "
+"filer."
 
 #. type: verbatim
 #: doc/po4a.7.pod:83
@@ -4117,27 +4121,27 @@ msgstr ""
 "                                       V\n"
 "     +<-----<----+<-----<-----<--------+------->-------->-------+\n"
 "     :           |                     |                        :\n"
-"{translation}    |          {update of master.doc}              :\n"
+"{översättning}   |          {uppdatering av master.doc}         :\n"
 "     :           |                     |                        :\n"
 "   XX.doc        |                     V                        V\n"
-" (optional)      |                 master.doc ->-------->------>+\n"
-"     :           |                   (new)                      |\n"
+" (valfri)        |                 master.doc ->-------->------>+\n"
+"     :           |                   (ny)                       |\n"
 "     V           V                     |                        |\n"
 "  [po4a-gettextize]   doc.XX.po -->+   |                        |\n"
-"          |            (old)       |   |                        |\n"
+"          |            (gammal)    |   |                        |\n"
 "          |              ^         V   V                        |\n"
-"          |              |   [po4a updates po]                  |\n"
+"          |              |   [po4a uppdaterar po]               |\n"
 "          V              |           |                          V\n"
 "   translation.pot       ^           V                          |\n"
 "          |              |        doc.XX.po                     |\n"
-"          |              |         (fuzzy)                      |\n"
-"    {translation}        |           |                          |\n"
+"          |              |         (osäker)                     |\n"
+"    {översättning}       |           |                          |\n"
 "          |              ^           V                          V\n"
-"          |              |     {manual editing}                 |\n"
+"          |              |     {manuell redigering}             |\n"
 "          |              |           |                          |\n"
 "          V              |           V                          V\n"
 "      doc.XX.po --->---->+<---<-- doc.XX.po    addendum     master.doc\n"
-"      (initial)                 (up-to-date)  (optional)   (up-to-date)\n"
+"      (inledande)               (aktuell)     (valfri)     (aktuell)   \n"
 "          :                          |            |             |\n"
 "          :                          V            |             |\n"
 "          +----->----->----->------> +            |             |\n"
@@ -4146,11 +4150,11 @@ msgstr ""
 "                                     +------>-----+------<------+\n"
 "                                                  |\n"
 "                                                  V\n"
-"                                     [po4a updates translations]\n"
+"                                     [po4a uppdaterar översättningar]\n"
 "                                                  |\n"
 "                                                  V\n"
 "                                                XX.doc\n"
-"                                             (up-to-date)"
+"                                             (aktuell)"
 
 #. type: textblock
 #: doc/po4a.7.pod:84
@@ -4214,13 +4218,13 @@ msgid ""
 "translation result is a set of PO files, one per language. Please refer to "
 "the gettext documentation for more details."
 msgstr ""
-"Sedan visar I-<manual editing> -blocket översättarnas arbete, som modifierar "
+"Sedan visar I<manual editing>-blocket översättarnas arbete, som modifierar "
 "PO-filerna för att tillhandahålla översättningar till varje originalsträng "
 "och originalstycke. Detta kan göras med hjälp av antingen en specifik editor "
-"såsom B-<GNOME Translation Editor>, KDE:s B-<Lokalize> eller B-<poedit>, "
-"eller med hjälp av en online-lokaliseringsplattform såsom B-<weblate> eller "
-"B-<pootle>. Översättningsresultatet är en uppsättning PO-filer, en per "
-"språk. Se gettext-dokumentationen för mer information."
+"såsom B<GNOME Translation Editor>, KDE:s B<Lokalize> eller B<poedit>, eller "
+"med hjälp av en online-lokaliseringsplattform såsom B<weblate> eller "
+"B<pootle>. Översättningsresultatet är en uppsättning PO-filer, en per språk. "
+"Se gettext-dokumentationen för mer information."
 
 #. type: textblock
 #: doc/po4a.7.pod:88
@@ -4343,12 +4347,12 @@ msgid ""
 "syntax -- see below) while the rest of the file is added verbatim at the "
 "determined position."
 msgstr ""
-"Med po4a måste du ange B-<addendum> -filer, som konceptuellt kan ses som "
+"Med po4a måste du ange B<addendum>-filer, som konceptuellt kan ses som "
 "patchar som appliceras på det lokaliserade dokumentet efter bearbetning. "
 "Varje tillägg måste tillhandahållas som en separat fil, vars format dock "
-"skiljer sig mycket från de klassiska patcharna. Den första raden är en I-"
-"<header line>, som definierar infogningspunkten för tillägget "
-"(med en tyvärr kryptisk syntax – se nedan), medan resten av filen läggs till "
+"skiljer sig mycket från de klassiska patcharna. Den första raden är en "
+"I<header line>, som definierar infogningspunkten för tillägget (med en "
+"tyvärr kryptisk syntax – se nedan), medan resten av filen läggs till "
 "ordagrant på den bestämda positionen."
 
 #. type: textblock
@@ -4430,10 +4434,10 @@ msgid ""
 "C<endboundary>. The addendum is added right B<after> that line (because we "
 "provided an I<endboundary>, i.e. a boundary ending the current section)."
 msgstr ""
-"När C-<position> en har hittats i måldokumentet söker po4a efter nästa rad "
-"efter C-<position> en som matchar den angivna C-<endboundary> en. Tillägget "
-"läggs till direkt B-<after> om den raden (eftersom vi angav en I-"
-"<endboundary>, dvs. en gräns som avslutar det aktuella avsnittet)."
+"När C<position> har hittats i måldokumentet söker po4a efter nästa rad efter "
+"C<position> som matchar den angivna C<endboundary>. Tillägget läggs till "
+"direkt efter den raden med läget B<after> (eftersom vi angav en "
+"I<endboundary>, dvs. en gräns som avslutar det aktuella avsnittet)."
 
 #. type: textblock
 #: doc/po4a.7.pod:106
@@ -4465,14 +4469,13 @@ msgid ""
 "or before C<< <section> >>."
 msgstr ""
 "Här söker po4a efter den första raden som matchar C<< <section> >> efter "
-"raden som matchar C<About this document> i översättningen, och lägger till "
-"tillägget B<before> den raden eftersom vi har angett en I<beginboundary>, "
-"dvs. en gräns som markerar början på nästa avsnitt. Denna rubrikrad kräver "
-"alltså att tillägget placeras efter avsnittet som innehåller C<About this "
-"document> och att po4a instrueras att ett avsnitt börjar med en rad som "
-"innehåller <section> taggen </section> C<< <section> >>. Detta motsvarar "
-"föregående exempel eftersom det du egentligen vill är att lägga till detta "
-"tillägg antingen efter C<< </section> >>:</section> > eller före C<< "
+"raden som matchar C<About this document> i översättningen. Tillägget läggs "
+"till B<before> den raden eftersom vi har angett en I<beginboundary>, det "
+"vill säga en gräns som markerar början på nästa avsnitt. Rubrikraden anger "
+"alltså att tillägget ska placeras efter avsnittet som innehåller C<About "
+"this document> och att ett avsnitt börjar med en rad som innehåller taggen "
+"C<< <section> >>. Detta motsvarar föregående exempel eftersom det du vill är "
+"att lägga till tillägget antingen efter C<< </section> >> eller före C<< "
 "<section> >>."
 
 #. type: textblock
@@ -4485,7 +4488,7 @@ msgid ""
 "C<beginboundary> will put the addendum just B<before> the matched boundary, "
 "that is the last potential boundary line before the C<position>."
 msgstr ""
-"Du kan också ställa in infognings<mode> en till värdet C<before>, med en "
+"Du kan också ställa in infogningsläget I<mode> till värdet C<before>, med en "
 "liknande semantik: genom att kombinera C<mode=before> med en C<endboundary> "
 "kommer tillägget att placeras precis B<after> den matchade gränsen, det vill "
 "säga den sista potentiella gränsen före C<position>. Genom att kombinera "
@@ -4580,11 +4583,11 @@ msgid ""
 "after the internal data string and can not be within the internal data "
 "string."
 msgstr ""
-"Även om denna kontextsökning kan anses fungera ungefär på varje rad i B-"
-"<translated> sdokumentet, fungerar den i själva verket på den interna "
-"datasträngen i det översatta dokumentet. Denna interna datasträng kan vara "
-"en text som sträcker sig över ett stycke som innehåller flera rader eller "
-"kan vara en XML-tagg i sig själv. Den exakta I-<insertion point> en av "
+"Även om denna kontextsökning kan anses fungera ungefär på varje rad i det "
+"översatta dokumentet (B<translated>), fungerar den i själva verket på den "
+"interna datasträngen i det översatta dokumentet. Denna interna datasträng "
+"kan vara en text som sträcker sig över ett stycke som innehåller flera rader "
+"eller kan vara en XML-tagg i sig själv. Den exakta I<insertion point> av "
 "tillägget måste vara före eller efter den interna datasträngen och kan inte "
 "finnas inom den interna datasträngen."
 
@@ -4633,7 +4636,7 @@ msgstr ""
 #: doc/po4a.7.pod:121
 #, no-wrap
 msgid " PO4A-HEADER:mode=after;position=AUTHORS;beginboundary=\\.SH"
-msgstr " PO4A-HEADER:läge=efter;position=FÖRFATTARE;början av gräns=\\.SH"
+msgstr " PO4A-HEADER:mode=after;position=AUTHORS;beginboundary=\\.SH"
 
 #. type: =item
 #: doc/po4a.7.pod:122
@@ -4642,16 +4645,17 @@ msgid ""
 "\"Copyright Big Dude\"), use a B<position> matching this line, B<mode=after> "
 "and give a B<beginboundary> matching any line."
 msgstr ""
-"Om du vill lägga till något direkt efter en viss rad "
-"(t.ex. efter raden \"Copyright Big Dude\"), använd en B-<position> som "
-"matchar denna rad, B-<mode=after>, och ange en B-<beginboundary>, som "
-"matchar vilken rad som helst."
+"Om du vill lägga till något direkt efter en viss rad (t.ex. efter raden "
+"\"Copyright Big Dude\"), använd en B<position> som matchar denna rad, "
+"B<mode=after>, och ange en B<beginboundary>, som matchar vilken rad som "
+"helst."
 
 #. type: verbatim
 #: doc/po4a.7.pod:123
 #, no-wrap
 msgid " PO4A-HEADER:mode=after;position=Copyright Big Dude, 2004;beginboundary=^"
-msgstr " PO4A-HEADER:läge=efter;position=Copyright Big Dude, 2004;början=^"
+msgstr ""
+" PO4A-HEADER:mode=after;position=Copyright Big Dude, 2004;beginboundary=^"
 
 #. type: =item
 #: doc/po4a.7.pod:124
@@ -4676,8 +4680,8 @@ msgid ""
 " PO4A-HEADER:mode=after;position=About this "
 "document;beginboundary=FakePo4aBoundary"
 msgstr ""
-" PO4A-HEADER:läge=efter;position=Om detta dokument;början av "
-"gräns=FakePo4aBoundary"
+" PO4A-HEADER:mode=after;position=About this "
+"document;beginboundary=FakePo4aBoundary"
 
 #. type: =head3
 #: doc/po4a.7.pod:126
@@ -4748,7 +4752,7 @@ msgstr ""
 #: doc/po4a.7.pod:132
 #, no-wrap
 msgid " PO4A-HEADER:mode=after;position=NOM;beginboundary=^=head1"
-msgstr " PO4A-HEADER:läge=efter;position=NOM;början av gräns=^=head1"
+msgstr " PO4A-HEADER:mode=after;position=NOM;beginboundary=^=head1"
 
 #. type: textblock
 #: doc/po4a.7.pod:133
@@ -4777,7 +4781,7 @@ msgstr ""
 #: doc/po4a.7.pod:135
 #, no-wrap
 msgid " PO4A-HEADER:mode=before;position=^=head1 AUTEUR"
-msgstr " PO4A-HEADER:läge=före;position=^=head1 AUTEUR"
+msgstr " PO4A-HEADER:mode=before;position=^=head1 AUTEUR"
 
 #. type: =head1
 #: doc/po4a.7.pod:136
@@ -4866,12 +4870,12 @@ msgstr ""
 "Denna lilla kod är kärnan i hela po4a-arkitekturen. Om du anger både indata "
 "och bortser från utdata PO får du B<po4a-translate>. Om du istället bortser "
 "från utdatadokumentet får du B<po4a-updatepo>. B<po4a> använder en första "
-"TransTractor för att få en uppdaterad utdatapot-fil "
-"(utan att ta hänsyn till utdatadokumenten), anropar B<msgmerge -U> för att "
-"uppdatera översättningspo-filerna på disken och bygger en andra TransTractor "
-"med dessa uppdaterade po-filer för att uppdatera utdatadokumenten. Kort "
-"sagt, B<po4a> erbjuder en helhetslösning för att uppdatera det som behövs, "
-"med hjälp av en enda konfigurationsfil."
+"TransTractor för att få en uppdaterad utdatapot-fil (utan att ta hänsyn till "
+"utdatadokumenten), anropar B<msgmerge -U> för att uppdatera PO-filerna med "
+"översättningar på disken och bygger en andra TransTractor med dessa "
+"uppdaterade po-filer för att uppdatera utdatadokumenten. Kort sagt, B<po4a> "
+"erbjuder en helhetslösning för att uppdatera det som behövs, med hjälp av en "
+"enda konfigurationsfil."
 
 #. type: textblock
 #: doc/po4a.7.pod:143
@@ -5052,8 +5056,8 @@ msgid ""
 "the Android platform."
 msgstr ""
 "L<F-Droid-webbplats|https://gitlab.com/fdroid/fdroid-website> (markdown): "
-"installerbara katalog med FOSS-applikationer (fri och öppen källkod) för "
-"Android-plattformen."
+"katalog över installerbara FOSS-appar (fri programvara med öppen källkod) "
+"för Android-plattformen."
 
 #. type: =item
 #: doc/po4a.7.pod:158
@@ -5224,7 +5228,7 @@ msgid ""
 "PO files, and inject them back after translation."
 msgstr ""
 "Detta är ett verktyg som utvecklats av KDE-teamet för att hantera DocBook "
-"XML. Såvitt jag vet var det det första programmet som extraherade strängar "
+"XML. Såvitt jag vet var detta det första programmet som extraherade strängar "
 "för översättning från dokumentation till PO-filer och infogade dem igen "
 "efter översättningen."
 
@@ -5831,7 +5835,7 @@ msgid ""
 "valid macro name, and it ends with an underscore if the target must be "
 "translated."
 msgstr ""
-"Här beskrivs i detalj parametrarna för en B-<macro>; I<name> måste vara ett "
+"Här beskrivs i detalj parametrarna för en B<macro>; I<name> måste vara ett "
 "giltigt makronamn och avslutas med ett understreck om målet måste översättas."
 
 #. type: textblock
@@ -5841,7 +5845,7 @@ msgid ""
 "information about translatable arguments.  This list contains either "
 "numbers, to define positional parameters, or named attributes."
 msgstr ""
-"Argumentet i<attribute list> är en kommaseparerad lista som innehåller "
+"Argumentet I<attributlista> är en kommaseparerad lista som innehåller "
 "information om översättningsbara argument.  Denna lista innehåller antingen "
 "siffror, för att definiera positionsparametrar, eller namngivna attribut."
 
@@ -5854,7 +5858,7 @@ msgid ""
 msgstr ""
 "Om ett plustecken (B<+>) placeras framför I<name>, översätts makrot och dess "
 "argument som en helhet.  I detta fall behöver ingen attributlista "
-"definieras, men parenteser måste finnas med."
+"definieras, men hakparenteser måste finnas med."
 
 #. type: =item
 #: lib/Locale/Po4a/AsciiDoc.pm:47
@@ -5874,7 +5878,7 @@ msgid ""
 "numbers, to define positional parameters, or named attributes.  The first "
 "attribute is the style name, it will not be translated."
 msgstr ""
-"Argumentet i<attribute list> är en kommaseparerad lista som innehåller "
+"Argumentet I<attributlista> är en kommaseparerad lista som innehåller "
 "information om översättningsbara argument.  Denna lista innehåller antingen "
 "siffror, för att definiera positionsparametrar, eller namngivna attribut.  "
 "Det första attributet är stilnamnet, det kommer inte att översättas."
@@ -6090,10 +6094,10 @@ msgstr ""
 "L<Locale::Po4a::Gemtext(3pm)>, L<Locale::Po4a::Guide(3pm)>, "
 "L<Locale::Po4a::Halibut(3pm)>, L<Locale::Po4a::Ini(3pm)>, "
 "L<Locale::Po4a::KernelHelp(3pm)>, L<Locale::Po4a::LaTeX(3pm)>, "
-"L<Locale::Po4a::Man(3pm)>, L<Locale::Po4a::Org(15:00)>, L<Locale::Po4a::Pod"
-"(15:00)>, L<Locale::Po4a::RubyDoc(15:00)>, L<Locale::Po4a::Sgml(15:00)>, "
-"L<Locale::Po4a::SimplePod(15:00)>, L<Locale::Po4a::TeX(15:00)>, "
-"L<Locale::Po4a::Texinfo(15:00)>, L<Locale::Po4a::Text(15:00)>, "
+"L<Locale::Po4a::Man(3pm)>, L<Locale::Po4a::Org(3pm)>, L<Locale::Po4a::Pod"
+"(3pm)>, L<Locale::Po4a::RubyDoc(3pm)>, L<Locale::Po4a::Sgml(3pm)>, "
+"L<Locale::Po4a::SimplePod(3pm)>, L<Locale::Po4a::TeX(3pm)>, "
+"L<Locale::Po4a::Texinfo(3pm)>, L<Locale::Po4a::Text(3pm)>, "
 "L<Locale::Po4a::VimHelp(3pm)>, L<Locale::Po4a::Wml(3pm)>, "
 "L<Locale::Po4a::Xhtml(3pm)>, L<Locale::Po4a::Xml(3pm)>, L<Locale::Po4a::Yaml"
 "(3pm)>."
@@ -6358,11 +6362,10 @@ msgid ""
 "filters the internal strings (the content of the E<lt>dia:diagramdataE<gt> "
 "tag), not interesting for translation."
 msgstr ""
-"Denna modul är fullt funktionell, eftersom den bygger på L-<Locale::Po4a::"
-"Xml> -modulen. Den definierar endast översättningsbara taggar "
-"(E-<lt>dia:stringE-<gt>) och filtrerar interna strängar "
-"(innehållet i E-<lt>-dia:diagramdataE-<gt> -taggen) som inte är intressanta "
-"för översättning."
+"Denna modul är fullt funktionell, eftersom den bygger på "
+"L<Locale::Po4a::Xml>-modulen. Den definierar endast översättningsbara taggar "
+"(E<lt>dia:stringE<gt>) och filtrerar interna strängar (innehållet i E<lt>"
+"dia:diagramdataE<gt> taggen) som inte är intressanta för översättning."
 
 #. type: textblock
 #: lib/Locale/Po4a/Dia.pm:13 lib/Locale/Po4a/Docbook.pm:16
@@ -6401,8 +6404,9 @@ msgid ""
 "This module is fully functional, as it relies in the L<Locale::Po4a::Xml> "
 "module. This only defines the translatable tags and attributes."
 msgstr ""
-"Denna modul är fullt funktionell, eftersom den bygger på L-<Locale::Po4a::"
-"Xml> -modulen. Den definierar endast översättningsbara taggar och attribut."
+"Denna modul är fullt funktionell, eftersom den bygger på "
+"L<Locale::Po4a::Xml>-modulen. Den definierar endast översättningsbara taggar "
+"och attribut."
 
 #. type: textblock
 #: lib/Locale/Po4a/Docbook.pm:8
@@ -6897,7 +6901,7 @@ msgstr "motsvarande \\fRtext\\fP"
 #. type: =item
 #: lib/Locale/Po4a/Man.pm:19
 msgid "CWE<lt>textE<gt> -- constant width text"
-msgstr "CWE-<lt>textE-<gt> -- text med konstant bredd"
+msgstr "CWE<lt>textE<gt> text med konstant bredd"
 
 #. type: textblock
 #: lib/Locale/Po4a/Man.pm:20
@@ -7032,7 +7036,7 @@ msgstr "Öka detaljeringsgraden."
 #. type: =item
 #: lib/Locale/Po4a/Man.pm:40
 msgid "B<groff_code>"
-msgstr "B<groff_kod>"
+msgstr "B<groff_code>"
 
 #. type: textblock
 #: lib/Locale/Po4a/Man.pm:41
@@ -7294,7 +7298,7 @@ msgstr ""
 #. type: =item
 #: lib/Locale/Po4a/Man.pm:71
 msgid "B<unknown_macros>"
-msgstr "B<okända_makron>"
+msgstr "B<unknown_macros>"
 
 #. type: textblock
 #: lib/Locale/Po4a/Man.pm:72
@@ -7327,13 +7331,13 @@ msgid ""
 "translators."
 msgstr ""
 "Denna modul är fortfarande mycket begränsad, och kommer alltid att vara det, "
-"eftersom den inte är en riktig nroff-tolkar. Det skulle vara möjligt att "
-"skapa en riktig nroff-tolkar, för att låta författare använda alla "
-"befintliga makron, eller till och med definiera nya på sina sidor, men vi "
-"ville inte göra det. Det skulle vara för svårt, och vi tyckte att det inte "
-"var nödvändigt. Vi anser att om manpages-författare vill se sina "
-"produktioner översatta, måste de kanske anpassa sig för att underlätta "
-"översättarnas arbete."
+"eftersom den inte är en riktig nroff-tolk. Det skulle vara möjligt att skapa "
+"en riktig nroff-tolk, för att låta författare använda alla befintliga "
+"makron, eller till och med definiera nya på sina sidor, men vi ville inte "
+"göra det. Det skulle vara för svårt, och vi tyckte att det inte var "
+"nödvändigt. Vi anser att om manualsidesförfattare vill se sina produktioner "
+"översatta, måste de kanske anpassa sig för att underlätta översättarnas "
+"arbete."
 
 #. type: textblock
 #: lib/Locale/Po4a/Man.pm:75
@@ -7774,17 +7778,17 @@ msgstr ""
 "    use Locale::Po4a::Po;\n"
 "    my $pofile=Locale::Po4a::Po->new();\n"
 "\n"
-"    # Read PO file\n"
+"    # Läs PO-filen\n"
 "    $pofile->read('file.po');\n"
 "\n"
-"    # Add an entry\n"
+"    # Lägg till en post\n"
 "    $pofile->push('msgid' => 'Hello', 'msgstr' => 'bonjour',\n"
 "                  'flags' => \"wrap\", 'reference'=>'file.c:46');\n"
 "\n"
-"    # Extract a translation\n"
-"    $pofile->gettext(\"Hello\"); # returns 'bonjour'\n"
+"    # Hämta en översättning\n"
+"    $pofile->gettext(\"Hello\"); # returnerar 'bonjour'\n"
 "\n"
-"    # Write back to a file\n"
+"    # Skriv tillbaka till en fil\n"
 "    $pofile->write('otherfile.po');"
 
 #. type: textblock
@@ -7965,7 +7969,7 @@ msgid ""
 msgstr ""
 "boolean som anger om vi kan anse att blanktecken i strängen inte är viktiga. "
 "Om ja, kanoniserar funktionen strängen innan den söker efter en översättning "
-"och sluter in resultatet."
+"och radbryter resultatet."
 
 #. type: =item
 #: lib/Locale/Po4a/Po.pm:43 lib/Locale/Po4a/Po.pm:73
@@ -7992,7 +7996,7 @@ msgid ""
 "usage of the PO file, while msgfmt reports the status of the file.  Example "
 "of use:"
 msgstr ""
-"Returnerar statistik om träfffrekvensen för gettext sedan senaste gången "
+"Returnerar statistik om andelen träffar i gettext sedan senaste gången "
 "stats_clear() anropades. Observera att det inte är samma statistik som den "
 "som skrivs ut av msgfmt --statistic. Här är det statistik om den senaste "
 "användningen av PO-filen, medan msgfmt rapporterar filens status. Exempel på "
@@ -8286,9 +8290,9 @@ msgid ""
 "C<--no-wrap>/C<--width> gettext utilities' options corresponding to the "
 "given B<wrap-po> value."
 msgstr ""
-"En liten verktygsfunktion som returnerar en sträng med lämpliga flaggor för C"
-"-<--no-wrap>/C-<--width> -gettext-verktygen som motsvarar det angivna B"
-"-<wrap-po> -värdet."
+"En liten verktygsfunktion som returnerar en sträng med lämpliga flaggor för "
+"C<--no-wrap>/C<--width>-gettext-verktygen som motsvarar det angivna B<wrap-"
+"po>-värdet."
 
 #. type: textblock
 #: lib/Locale/Po4a/Pod.pm:2
@@ -8311,10 +8315,10 @@ msgstr ""
 "    use Locale::Po4a::Pod;\n"
 "    my $parser = Locale::Po4a::Pod->new();\n"
 "\n"
-"    # Read POD from STDIN and write to STDOUT.\n"
+"    # Läs POD från STDIN och skriv till STDOUT.\n"
 "    $parser->parse_from_filehandle;\n"
 "\n"
-"    # Read POD from file.pod and write to file.txt.\n"
+"    # Läs POD från file.pod och skriv till file.txt.\n"
 "    $parser->parse_from_file ('file.pod', 'file.txt');"
 
 #. type: textblock
@@ -8346,7 +8350,7 @@ msgid ""
 "disable it, set the C<no-warn-simple> option."
 msgstr ""
 "Ovanstående varningsmeddelande kommer att visas under en övergångsperiod.  "
-"För att inaktivera det, ställ in flaggan C-<no-warn-simple>."
+"För att inaktivera det, ställ in flaggan C<no-warn-simple>."
 
 #. type: textblock
 #: lib/Locale/Po4a/Pod.pm:10
@@ -8529,7 +8533,7 @@ msgstr ""
 #. type: textblock
 #: lib/Locale/Po4a/RubyDoc.pm:15
 msgid "L<Locale::Po4a::TransTractor(3pm)>"
-msgstr "L<Locale::Po4a::TransTractor(15:00)>"
+msgstr "L<Locale::Po4a::TransTractor(3pm)>"
 
 #. type: textblock
 #: lib/Locale/Po4a/RubyDoc.pm:17
@@ -8828,11 +8832,11 @@ msgid ""
 "C<< <title>&Aacute;</title> >>, even if I doubt such things to ever "
 "happen..."
 msgstr ""
-"Som standard hoppas msgids som endast innehåller en entitet "
-"(som C<&version;>) över för att underlätta för översättarna. Om du aktiverar "
-"den här flaggan förhindras denna optimering. Det kan vara användbart om "
-"dokumentet innehåller en konstruktion som C<< <title>Á</title> >>, även om "
-"jag tvivlar på att sådant någonsin skulle inträffa..."
+"Som standard hoppas msgids som endast innehåller en entitet (som "
+"C<&version;>) över för att underlätta för översättarna. Om du aktiverar den "
+"här flaggan förhindras denna optimering. Det kan vara användbart om "
+"dokumentet innehåller en konstruktion som C<< <title>&Aacute;</title> >>, "
+"även om jag tvivlar på att sådant någonsin skulle inträffa..."
 
 #. type: =item
 #: lib/Locale/Po4a/Sgml.pm:32
@@ -8889,9 +8893,8 @@ msgid ""
 "The problem with this is that the C<{PO4A-end}> and such I add are invalid "
 "in the document (not in a E<lt>pE<gt> tag or so)."
 msgstr ""
-"Problemet med detta är att C-<{PO4A-end}> en och liknande som jag lägger "
-"till är ogiltiga i dokumentet (inte i en E-<lt>-pE-<gt> -tagg eller liknande)"
-"."
+"Problemet med detta är att C<{PO4A-end}> och liknande som jag lägger till är "
+"ogiltiga i dokumentet (inte i en E<lt>pE<gt>tagg eller liknande)."
 
 #. type: textblock
 #: lib/Locale/Po4a/Sgml.pm:39
@@ -9120,9 +9123,9 @@ msgid ""
 "replicate with L<Pod::Simple>.  However, L<Pod::Simple> appears to produce a "
 "more natural output."
 msgstr ""
-"Avsnitt kan återges med radbrytning.  L-<Pod::Parser> -modulen kan tillämpa "
+"Avsnitt kan återges med radbrytning.  L<Pod::Parser>-modulen kan tillämpa "
 "särskild hantering för radbrytning, vilket gör det svårt att replikera med "
-"L-<Pod::Simple>.  L-<Pod::Simple> verkar dock ge ett mer naturligt resultat."
+"L<Pod::Simple>.  L<Pod::Simple> verkar dock ge ett mer naturligt resultat."
 
 #. type: =item
 #: lib/Locale/Po4a/SimplePod.pm:14
@@ -9133,11 +9136,11 @@ msgid ""
 "resulting in a message like C<comment text>.  The former behavior is "
 "considered more comfortable for translators."
 msgstr ""
-"I SimplePod innehåller C-<=for> -meddelandet (t.ex. C<=for comment text>) "
-"inte något formatnamn (som C<comment>), så meddelandet består enbart av "
-"text.  Däremot behåller det nuvarande Pod-formatet formatnamnet, vilket "
-"resulterar i ett meddelande som C<comment text>.  Det förstnämnda beteendet "
-"anses vara bekvämare för översättare."
+"I SimplePod innehåller C<=for>-meddelandet (t.ex. C<=for comment text>) inte "
+"något formatnamn (som C<comment>), så meddelandet består enbart av text.  "
+"Däremot behåller det nuvarande Pod-formatet formatnamnet, vilket resulterar "
+"i ett meddelande som C<comment text>.  Det förstnämnda beteendet anses vara "
+"bekvämare för översättare."
 
 #. type: =item
 #: lib/Locale/Po4a/SimplePod.pm:15
@@ -9172,9 +9175,9 @@ msgid ""
 "html> block.  In the Pod module, these were not treated as C<no-wrap>, which "
 "sometimes resulted in line wrapping."
 msgstr ""
-"Textblock vars POD-format är osäkert behandlas nu som C-<no-wrap>.  Detta "
-"gäller till exempel innehållet i ett C-<=begin html> -block.  I Pod-modulen "
-"behandlades dessa inte som C-<no-wrap>, vilket ibland resulterade i "
+"Textblock vars POD-format är osäkert behandlas nu som C<no-wrap>.  Detta "
+"gäller till exempel innehållet i ett C<=begin html>-block.  I Pod-modulen "
+"behandlades dessa inte som C<no-wrap>, vilket ibland resulterade i "
 "radbrytningar."
 
 #. type: =item
@@ -9313,8 +9316,8 @@ msgstr ""
 "Det finns några flaggor (beskrivna i nästa avsnitt) som kan anpassa detta "
 "beteende.  Om detta inte passar ditt dokumentformat uppmuntras du att skriva "
 "din egen derivatmodul utifrån denna, för att beskriva detaljerna i ditt "
-"format.  Se avsnittet B-<WRITING DERIVATE MODULES> en nedan för en "
-"beskrivning av processen."
+"format.  Se avsnittet B<WRITING DERIVATE MODULES> nedan för en beskrivning "
+"av processen."
 
 #. type: textblock
 #: lib/Locale/Po4a/TeX.pm:10
@@ -9323,7 +9326,7 @@ msgid ""
 "TeX file. This process is described in the B<INLINE CUSTOMIZATION> section."
 msgstr ""
 "Denna modul kan också anpassas med rader som börjar med \"% po4a:\" i TeX-"
-"filen. Denna process beskrivs i avsnittet B-<INLINE CUSTOMIZATION>."
+"filen. Denna process beskrivs i avsnittet B<INLINE CUSTOMIZATION>."
 
 #. type: textblock
 #: lib/Locale/Po4a/TeX.pm:16
@@ -9461,8 +9464,8 @@ msgid ""
 "Note: In this case you don't have to specify which parameters are "
 "translatable, but po4a must know the type and number of parameters."
 msgstr ""
-"Observera: I detta fall behöver du inte ange vilka parametrar som är "
-"översättningsbara, men po4a måste känna till parametrarna typ och antal."
+"Observera att du i detta fall inte behöver ange vilka parametrar som är "
+"översättningsbara, men po4a måste känna till parametrarnas typ och antal."
 
 #. type: =item
 #: lib/Locale/Po4a/TeX.pm:39
@@ -9497,11 +9500,12 @@ msgid ""
 "the parameter must be translated. For example:\n"
 " % po4a: command *chapter [_]{_}"
 msgstr ""
-"Argumentet i<parameters> är en uppsättning av [] (för att ange ett valfritt\n"
-"argument) eller {} (för att ange ett obligatoriskt argument).\n"
-"Du kan placera ett understreck (_) mellan dessa parenteser för att ange att\n"
+"Argumentet I<parameters> består av [] (för ett valfritt\n"
+"argument) eller {} (för ett obligatoriskt argument).\n"
+"Du kan placera ett understreck (_) inuti hakparenteserna eller "
+"klammerparenteserna för att ange att\n"
 "parametern måste översättas. Till exempel:\n"
-"% po4a: kommando *kapitel [_]{_}"
+"% po4a: command *chapter [_]{_}"
 
 #. type: verbatim
 #: lib/Locale/Po4a/TeX.pm:42
@@ -9554,11 +9558,11 @@ msgid ""
 " % po4a: environment multicols {}\n"
 " % po4a: environment equation"
 msgstr ""
-"Detta definierar de parametrar som accepteras av I-<env> -miljön och "
+"Detta definierar de parametrar som accepteras av I<env>-miljön och "
 "specificerar vilka som ska översättas.\n"
 "Denna information används senare för att kontrollera antalet argument för\n"
 "\\begin-kommandot.\n"
-"Syntaxen för I-<parameters> -argumentet är densamma som beskrivs för\n"
+"Syntaxen för I<parameters>-argumentet är densamma som beskrivs för\n"
 "andra kommandon.\n"
 "Den första parametern för \\begin-kommandot är namnet på miljön.\n"
 "Denna parameter får inte anges i listan över parametrar. Här är\n"
@@ -9572,7 +9576,7 @@ msgid ""
 "As for the commands, I<env> can be preceded by a plus (+) to indicate that "
 "the \\begin command must be translated with all its arguments."
 msgstr ""
-"När det gäller kommandona kan jag<env> föregås av ett plustecken (+) för att "
+"När det gäller kommandona kan I<env> föregås av ett plustecken (+) för att "
 "ange att kommandot \\begin måste översättas med alla dess argument."
 
 #. type: =item
@@ -9638,7 +9642,7 @@ msgstr ""
 #. type: =head1
 #: lib/Locale/Po4a/TeX.pm:55
 msgid "WRITING DERIVATE MODULES"
-msgstr "SKRIVA DERIVATMODULER"
+msgstr "SKAPA HÄRLEDDA MODULER"
 
 #. type: =item
 #: lib/Locale/Po4a/TeX.pm:56
@@ -9807,7 +9811,7 @@ msgstr "Överbelastar Transtractors read()."
 #. type: =item
 #: lib/Locale/Po4a/TeX.pm:80
 msgid "B<read_file>"
-msgstr "B<läs_fil>"
+msgstr "B<read_file>"
 
 #. type: textblock
 #: lib/Locale/Po4a/TeX.pm:81
@@ -9855,7 +9859,7 @@ msgstr "Analysera en definitionsrad av formen \"% po4a: \"."
 #. type: textblock
 #: lib/Locale/Po4a/TeX.pm:87
 msgid "See the B<INLINE CUSTOMIZATION> section for more details."
-msgstr "Se avsnittet B-<INLINE CUSTOMIZATION> för mer information."
+msgstr "Se avsnittet B<INLINE CUSTOMIZATION> för mer information."
 
 #. type: =item
 #: lib/Locale/Po4a/TeX.pm:88
@@ -10169,8 +10173,8 @@ msgid ""
 "before the end of the line."
 msgstr ""
 "Behandla stycken som ser ut som ett kolonavgränsat nyckel-värdepar som "
-"ordagrant (med C-<no-wrap> -flaggan i PO-filen). En nyckel-värdeparsträng är "
-"en sträng som C-<key: value>, som innehåller ett eller flera tecken som inte "
+"ordagrant (med C<no-wrap>-flaggan i PO-filen). En nyckel-värdeparsträng är "
+"en sträng som C<key: value>, som innehåller ett eller flera tecken som inte "
 "är kolon eller mellanslag, följt av ett kolon och minst ett tecken som inte "
 "är mellanslag före slutet av raden."
 
@@ -10204,7 +10208,7 @@ msgstr "B<tabs=>I<mode>"
 #: lib/Locale/Po4a/Text.pm:16
 msgid "Specify how tabulations shall be handled. The I<mode> can be any of:"
 msgstr ""
-"Ange hur tabelleringar ska hanteras. I-<mode> en kan vara någon av följande:"
+"Ange hur tabelleringar ska hanteras. I<mode> kan vara någon av följande:"
 
 #. type: =item
 #: lib/Locale/Po4a/Text.pm:17
@@ -10296,10 +10300,10 @@ msgid ""
 "of a YAML Front Matter, but you insist on using three dashes only for your "
 "ruler."
 msgstr ""
-"Tillåt YAML Front Matter-parsern att misslyckas med felaktigt formaterade "
-"rubriker. Detta är särskilt användbart när din fil börjar med en horisontell "
-"linjal istället för en YAML Front Matter, men du insisterar på att endast "
-"använda tre streck för din linjal."
+"Tillåt YAML Front Matter-parsern att misslyckas vid felaktigt formaterade "
+"huvuden. Det är särskilt användbart om filen börjar med en horisontell linje "
+"i stället för ett YAML-huvud och du vill använda enbart tre bindestreck för "
+"linjen."
 
 #. type: =item
 #: lib/Locale/Po4a/Text.pm:34
@@ -10371,9 +10375,9 @@ msgid ""
 "search translatable strings, to extract them to a PO file and to replace "
 "them by their translation in the output document."
 msgstr ""
-"Denna klass är föregångaren till alla po4a-parsers som används för att "
-"analysera ett dokument, söka efter översättningsbara strängar, extrahera dem "
-"till en PO-fil och ersätta dem med deras översättning i utdatadokumentet."
+"Den här klassen är basklass för alla parsrar i po4a som analyserar ett "
+"dokument, söker efter översättningsbara strängar, extraherar dem till en PO-"
+"fil och ersätter dem med översättningarna i utdatadokumentet."
 
 #. type: textblock
 #: lib/Locale/Po4a/TransTractor.pm:6
@@ -10452,7 +10456,7 @@ msgstr ""
 #. type: =head1
 #: lib/Locale/Po4a/TransTractor.pm:18
 msgid "FUNCTIONS YOUR PARSER SHOULD OVERRIDE"
-msgstr "FUNKTIONER SOM DIN PARSARE BÖR ÖVERSKRIVA"
+msgstr "FUNKTIONER SOM DIN PARSARE BÖR ÅSIDOSÄTTA"
 
 #. type: =item
 #: lib/Locale/Po4a/TransTractor.pm:19
@@ -10511,8 +10515,8 @@ msgid ""
 "is at the very beginning of each paragraph."
 msgstr ""
 "Följande exempel analyserar en lista med stycken som börjar med \"<p>\". För "
-"enkelhetens skull antar vi att dokumentet är välformaterat, dvs. att '<p>\" "
-"är de enda taggarna som finns, och att denna tagg finns i början av varje "
+"enkelhetens skull antar vi att dokumentet är välformaterat, dvs. att <p> är "
+"den enda taggtypen som finns, och att denna tagg finns i början av varje "
 "stycke."
 
 #. type: verbatim
@@ -10582,7 +10586,7 @@ msgstr ""
 "                               . $self->translate($paragraph,$pararef)\n"
 "                               );\n"
 "\n"
-"               nästa PARAGRAF;\n"
+"               next PARAGRAPH;\n"
 "           } else {\n"
 "               # Lägg till i paragrafen\n"
 "               $paragraph .= $line;\n"
@@ -11248,7 +11252,7 @@ msgid ""
 msgstr ""
 "boolean som anger om vi kan anse att blanktecken i strängen inte är viktiga. "
 "Om ja, kanoniserar funktionen strängen innan den söker efter en översättning "
-"eller extraherar den, och sluter in översättningen."
+"eller extraherar den, och radbryter översättningen."
 
 #. type: textblock
 #: lib/Locale/Po4a/TransTractor.pm:122
@@ -11256,8 +11260,8 @@ msgid ""
 "the column at which we should wrap (default: the value of B<wrapcol> "
 "specified during creation of the TransTractor or 76)."
 msgstr ""
-"den kolumn där vi ska bryta (standard: värdet för B-<wrapcol> t som angavs "
-"vid skapandet av TransTractor eller 76)."
+"den kolumn där vi ska bryta (standard: värdet för B<wrapcol> som angavs vid "
+"skapandet av TransTractor eller 76)."
 
 #. type: textblock
 #: lib/Locale/Po4a/TransTractor.pm:123
@@ -11449,7 +11453,7 @@ msgid ""
 "file.  See also L<Writing help "
 "files|https://vimhelp.org/helphelp.txt.html#help-writing> for its syntax."
 msgstr ""
-"C<Locale::Po4a::VimHelp> är ett modul som hjälper till med översättningen av "
+"C<Locale::Po4a::VimHelp> är en modul som hjälper till med översättningen av "
 "Vims hjälpfiler.  Se även L<Skriva hjälpfiler|https://vimhelp.org/"
 "helphelp.txt.html#help-writing> för dess syntax."
 
@@ -11570,7 +11574,7 @@ msgstr "Detsamma gäller taggreferenser som C<|ref|>."
 #. type: =item
 #: lib/Locale/Po4a/VimHelp.pm:22
 msgid "Leveraging C<--wrapcol> to monitor text widths"
-msgstr "Utnyttja C-<--wrapcol> för att övervaka textbredder"
+msgstr "Utnyttja C<--wrapcol> för att övervaka textbredder"
 
 #. type: textblock
 #: lib/Locale/Po4a/VimHelp.pm:23
@@ -11620,10 +11624,10 @@ msgid ""
 "module defaults to 76, but it is unclear whether this value was explicitly "
 "set or implicitly applied."
 msgstr ""
-"Det generiska standardvärdet för C-<--wrapcol> en är 76, medan Vim-"
-"hjälpfiler vanligtvis använder 78.  I de flesta fall är värdet i de flaggor "
-"som skickas till denna modul standardinställt till 76, men det är oklart om "
-"detta värde har ställts in explicit eller tillämpats implicit."
+"Det generiska standardvärdet för C<--wrapcol> är 76, medan Vim-hjälpfiler "
+"vanligtvis använder 78.  I de flesta fall är värdet i de flaggor som skickas "
+"till denna modul standardinställt till 76, men det är oklart om detta värde "
+"har ställts in explicit eller tillämpats implicit."
 
 #. type: verbatim
 #: lib/Locale/Po4a/VimHelp.pm:33
@@ -11647,9 +11651,9 @@ msgid ""
 "other [human] languages. Do not mixup the WML we are speaking about here "
 "(web markup language) and the WAP crap used on cell phones."
 msgstr ""
-"Locale::Po4a::Wml är ett modul som hjälper till att översätta WML-dokument "
-"till andra [mänskliga] språk. Blanda inte ihop det WML vi talar om här "
-"(web markup language) med det WAP-skräp som används på mobiltelefoner."
+"Locale::Po4a::Wml är en modul som hjälper till att översätta WML-dokument "
+"till andra [mänskliga] språk. Blanda inte ihop det WML vi talar om här (web "
+"markup language) med det WAP-skräp som används på mobiltelefoner."
 
 #. type: textblock
 #: lib/Locale/Po4a/Wml.pm:6
@@ -11724,7 +11728,7 @@ msgstr ""
 #. type: textblock
 #: lib/Locale/Po4a/Xhtml.pm:10
 msgid "B<Note:> You should use it only for static files."
-msgstr "B-<Observera:> Du bör endast använda det för statiska filer."
+msgstr "B<Observera:> Du bör endast använda det för statiska filer."
 
 #. type: textblock
 #: lib/Locale/Po4a/Xhtml.pm:11
@@ -11732,8 +11736,8 @@ msgid ""
 "An additional I<rootpath> parameter can be specified. It specifies the root "
 "path to find files included by a B<virtual> attribute."
 msgstr ""
-"En ytterligare I-<rootpath> -parameter kan anges. Den anger rotvägen för att "
-"hitta filer som ingår i ett B-<virtual> -attribut."
+"En ytterligare I<rootpath>-parameter kan anges. Den anger rotvägen för att "
+"hitta filer som ingår i ett B<virtual>-attribut."
 
 #. type: textblock
 #: lib/Locale/Po4a/Xhtml.pm:14
@@ -11810,8 +11814,8 @@ msgstr ""
 "Det finns några flaggor (beskrivna i nästa avsnitt) som kan anpassa detta "
 "beteende.  Om detta inte passar ditt dokumentformat uppmuntras du att skriva "
 "din egen modul som härrör från denna, för att beskriva detaljerna i ditt "
-"format.  Se avsnittet B-<WRITING DERIVATE MODULES> en nedan för en "
-"beskrivning av processen."
+"format.  Se avsnittet B<WRITING DERIVATE MODULES> nedan för en beskrivning "
+"av processen."
 
 #. type: textblock
 #: lib/Locale/Po4a/Xml.pm:10
@@ -11840,8 +11844,8 @@ msgid ""
 "by custom tag options. See the B<translated> option below."
 msgstr ""
 "Kanoniserar strängen som ska översättas, med hänsyn till att blanktecken "
-"inte är viktiga, och slår in det översatta dokumentet. Denna flagga kan "
-"åsidosättas av anpassade taggflaggor. Se flaggan B-<translated> nedan."
+"inte är viktiga, och radbryter det översatta dokumentet. Denna flagga kan "
+"åsidosättas av anpassade taggflaggor. Se flaggan B<translated> nedan."
 
 #. type: =item
 #: lib/Locale/Po4a/Xml.pm:16
@@ -11852,7 +11856,8 @@ msgstr "B<unwrap_attributes>"
 #: lib/Locale/Po4a/Xml.pm:17
 msgid "Attributes are wrapped by default. This option disables wrapping."
 msgstr ""
-"Attribut är som standard inslagna. Den här flaggan inaktiverar inslagningen."
+"Attributvärden radbryts som standard. Det här alternativet stänger av "
+"radbrytningen."
 
 #. type: =item
 #: lib/Locale/Po4a/Xml.pm:18
@@ -11975,8 +11980,8 @@ msgid ""
 "Extracts only the specified tags in the B<tags> option.  Otherwise, it will "
 "extract all the tags except the ones specified."
 msgstr ""
-"Extraherar endast de angivna taggarna i flaggan B-<tags>.  Annars extraheras "
-"alla taggar utom de angivna."
+"Extraherar endast de angivna taggarna i alternativet B<tags>.  Annars "
+"extraheras alla taggar utom de angivna."
 
 #. type: =item
 #: lib/Locale/Po4a/Xml.pm:37
@@ -12052,10 +12057,10 @@ msgid ""
 msgstr ""
 "En lista med taggar som du vill översätta eller hoppa över, separerade med "
 "mellanslag.  Som standard kommer de angivna taggarna att exkluderas, men om "
-"du använder flaggan \"tagsonly\" kommer endast de angivna taggarna att "
+"du använder alternativet \"tagsonly\" kommer endast de angivna taggarna att "
 "inkluderas.  Taggarna måste ha formen E<lt>aaaE<gt>, men du kan slå ihop "
-"några (E<lt>bbbE<gt>E<lt>aaaE<gt>) för att ange att innehållet i taggen "
-"E<lt>aaaE<gt> endast ska översättas när det finns i en E<lt>bbbE<gt> tagg."
+"några (E<lt>bbbE<gt>E<lt>aaaE<gt>) för att ange att innehållet i taggen E<lt>"
+"aaaE<gt> endast ska översättas när det finns i en E<lt>bbbE<gt> tagg."
 
 #. type: textblock
 #: lib/Locale/Po4a/Xml.pm:46
@@ -12201,7 +12206,7 @@ msgstr ""
 #: lib/Locale/Po4a/Xml.pm:65
 #, no-wrap
 msgid "  <placeholder type=\\\"footnote\\\" id=\\\"0\\\"/>"
-msgstr "  <platshållare typ=\\\"fotnot\\\" id=\\\"0\\\"/>"
+msgstr "  <placeholder type=\\\"footnote\\\" id=\\\"0\\\"/>"
 
 #. type: =item
 #: lib/Locale/Po4a/Xml.pm:67
@@ -12244,7 +12249,7 @@ msgid ""
 msgstr ""
 "Om du har en tagg som har sin standardinställning av underklassen för denna "
 "modul men du vill ställa in en alternativ inställning, måste du lista den "
-"taggen som en del av B-<nodefault> -inställningssträngen."
+"taggen som en del av B<nodefault>-inställningssträngen."
 
 #. type: =item
 #: lib/Locale/Po4a/Xml.pm:72
@@ -12262,7 +12267,7 @@ msgid ""
 "preprocessor directives must only appear between tags (they must not break a "
 "tag)."
 msgstr ""
-"Stöd för C-preprocessordirektiv. När denna flagga är aktiverat kommer po4a "
+"Stöd för C-preprocessordirektiv. När alternativet är aktiverat kommer po4a "
 "att betrakta preprocessordirektiv som styckeavgränsare. Detta är viktigt om "
 "XML-filen måste förbehandlas, eftersom direktiven annars kan infogas mitt i "
 "raderna om po4a anser att de tillhör det aktuella stycket, och de kommer då "
@@ -12370,8 +12375,8 @@ msgid ""
 "You can verify actual internal parameter behavior by invoking B<po4a> with "
 "B<--debug> option."
 msgstr ""
-"Du kan verifiera det faktiska interna parametrarbeteendet genom att anropa B-"
-"<po4a> med flaggan B-<--debug>."
+"Du kan verifiera det faktiska interna parametrarbeteendet genom att anropa "
+"B<po4a> med flaggan B<--debug>."
 
 #. type: textblock
 #: lib/Locale/Po4a/Xml.pm:93
@@ -12424,7 +12429,7 @@ msgstr ""
 #. type: =head1
 #: lib/Locale/Po4a/Xml.pm:101
 msgid "WRITING DERIVATIVE MODULES"
-msgstr "SKRIVA DERIVATMODULER"
+msgstr "SKAPA HÄRDLEDDA MODULER"
 
 #. type: =head2
 #: lib/Locale/Po4a/Xml.pm:102
@@ -12508,7 +12513,7 @@ msgid ""
 "There you can control which strings you want to translate, and perform "
 "transformations to them before or after the translation itself."
 msgstr ""
-"Ett annat enkelt steg är att överskriva funktionen \"found_string\", som tar "
+"Ett annat enkelt steg är att åsidosätta funktionen \"found_string\", som tar "
 "emot de extraherade strängarna från parsern, för att översätta dem. Där kan "
 "du styra vilka strängar du vill översätta och utföra transformationer på dem "
 "före eller efter själva översättningen."
@@ -12546,13 +12551,13 @@ msgid ""
 "in the module \"tags\" option."
 msgstr ""
 "Den hittade strängen är innehållet i en översättningsbar tagg. Posten "
-"\"tag_options\" innehåller flaggtecknen framför tagghierarkin i modulens "
-"\"tags\"-flagga."
+"\"tag_options\" innehåller alternativtecknen framför tagghierarkin i "
+"modulens alternativ \"tags\"."
 
 #. type: =item
 #: lib/Locale/Po4a/Xml.pm:115
 msgid "type=\"attribute\""
-msgstr "type=\"attribut\""
+msgstr "type=\"attribute\""
 
 #. type: textblock
 #: lib/Locale/Po4a/Xml.pm:116
@@ -12560,8 +12565,8 @@ msgid ""
 "Means that the found string is the value of a translatable attribute. The "
 "entry \"attribute\" has the name of the attribute."
 msgstr ""
-"Betyder att den hittade strängen är värdet för ett översättningsbart "
-"attribut. Posten \"attribut\" har namnet på attributet."
+"Det betyder att den hittade strängen är värdet för ett översättningsbart "
+"attribut. Posten \"attribute\" innehåller attributets namn."
 
 #. type: textblock
 #: lib/Locale/Po4a/Xml.pm:117
@@ -12672,7 +12677,7 @@ msgid ""
 "should be defined if the B<breaking> option is not."
 msgstr ""
 "Det är en funktion som avgör om nästa tagg är en brytande tagg eller inte.  "
-"Den bör definieras om flaggan B-<breaking> inte är det."
+"Den bör definieras om flaggan B<breaking> inte är det."
 
 #. type: =item
 #: lib/Locale/Po4a/Xml.pm:130
@@ -12735,8 +12740,8 @@ msgid ""
 "An additional array of tags (without brackets) can be passed as argument.  "
 "These path elements are added to the end of the current path."
 msgstr ""
-"En ytterligare uppsättning taggar (utan parenteser) kan anges som argument. "
-"Dessa sökvägsdelar läggs till i slutet av den aktuella sökvägen."
+"En ytterligare uppsättning taggar (utan vinkelparenteser) kan anges som "
+"argument. Dessa sökvägsdelar läggs till i slutet av den aktuella sökvägen."
 
 #. type: =item
 #: lib/Locale/Po4a/Xml.pm:139
